@@ -61,7 +61,7 @@ pol3= poly(g3,"x","coeff");
 // esto se lo pedi al chat
 
 clf();
-
+/*
 // Grilla fina en [4, 7.1] para trazar curvas suaves
 xx = linspace(min(x), max(x), 200);
 y1 = horner(pol1, xx);
@@ -101,4 +101,49 @@ ylabel("Error");
 legend(["Residuo Grado 1", "Residuo Grado 2", "Residuo Grado 3"], "in_lower_left");
 
 // fin de lo que le pedí al chat
+*/ 
+
+// practica complementaria 7
+
+//ejercicio 1
+
+function A = matrixConsMod(x, gr)
+    [n,m] = size(x);
+    A = zeros(m,gr-1);
+    disp(m);
+    B = diag(x);
+    A(:,1) = diag(B * B);
+    for i = 2 : gr-1
+        disp(B);
+        A(:,i) = B * A(:,i-1);
+    end
+endfunction
+
+
+x = [-2 -1.6 -1.2 -0.8 -0.4 0 0.4 0.8 1.2 1.6 2.0];
+y = [1.50 0.99 0.61 0.27 0.02 -0.0096 0.065 0.38 0.63 0.98 1.50];
+A = matrixConsMod(x,5);
+disp(A);
+
+function [g, err] = coefPolGeneratorMod(x,b,gr)
+    [n,m] = size(x);
+    A = matrixConsMod(x,gr);
+    [Q,R] = qr(A, "e");
+    g_z = R \ (Q' * b');
+    k = length(g_z);
+    g = zeros(k + 2);
+    for i = 3 : k + 2 do
+        g(i) = g_z(i-2);
+    end
+    err = norm((A * g_z) - b');
+endfunction
+
+[g, err] = coefPolGeneratorMod(x,y,4);
+disp(g);
+disp(err);
+pol = poly(g, "x", "coeff");
+disp("Polinomio p4", pol);
+disp("derivada de p4", derivat(pol));
+
+
 
