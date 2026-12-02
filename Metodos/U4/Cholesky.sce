@@ -22,9 +22,8 @@ if t <= eps then
     return
 end
 U(1,1) = sqrt(t)
-for j = 2:n
-    U(1,j) = A(1,j)/U(1,1)
-end
+U(1,:) = A(1,:)/U(1,1)
+
     
 for k = 2:n
     t = A(k,k) - U(1:k-1,k)'*U(1:k-1,k)
@@ -34,9 +33,8 @@ for k = 2:n
         return
     end
     U(k,k) = sqrt(t)
-    for j = k+1:n
-        U(k,j) = ( A(k,j) - U(1:k-1,k)'*U(1:k-1,j) )/U(k,k)
-    end
+    U(k, k+1:n) = ( A(k, k+1:n) - U(1:k-1, k)' * U(1:k-1, k+1:n) ) / U(k,k);
+ 
 end
 ind = 1
 
